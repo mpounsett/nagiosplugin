@@ -12,7 +12,8 @@ maintainers = [
     { name = "Matthew Pounsett", email = "matt@conundrum.com" }
 ]
 readme = "README.txt"
-license = { text = "ZPL-2.1" }
+license = "ZPL-2.1"
+license-files = ["LICENSE.txt"]
 keywords = ["Nagios", "Icinga", "plugin", "check", "monitoring"]
 requires-python = ">= 3.11"
 classifiers = [
