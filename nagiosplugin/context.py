@@ -12,10 +12,10 @@ Sometimes is better to subclass :class:`Context` instead to implement custom
 evaluation or performance data logic.
 """
 
+from ._state import active
 from .performance import Performance
 from .range import Range
 from .result import Result
-from .state import Critical, Ok, Warn
 
 
 class Context:
@@ -54,7 +54,7 @@ class Context:
         :returns: :class:`~.result.Result` or
             :class:`~.state.ServiceState` object
         """
-        return self.result_cls(Ok, metric=metric)
+        return self.result_cls(active().OK, metric=metric)
 
     # This could be corrected by re-implementing this class as a proper ABC.
     # See issue #43
@@ -134,11 +134,12 @@ class ScalarContext(Context):
         :param resource: not used
         :returns: :class:`~nagiosplugin.result.Result` object
         """
+        states = active()
         if not self.critical.match(metric.value):
-            return self.result_cls(Critical, self.critical.violation, metric)
+            return self.result_cls(states.Critical, self.critical.violation, metric)
         if not self.warning.match(metric.value):
-            return self.result_cls(Warn, self.warning.violation, metric)
-        return self.result_cls(Ok, None, metric)
+            return self.result_cls(states.Warning, self.warning.violation, metric)
+        return self.result_cls(states.OK, None, metric)
 
     def performance(self, metric, resource):
         """Derives performance data.

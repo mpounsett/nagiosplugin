@@ -34,8 +34,42 @@ nagiosplugin.metric
    .. automethod:: __str__
 
 
+nagiosplugin.State
+------------------
+
+.. autoclass:: nagiosplugin.State
+
+   .. attribute:: OK
+   .. attribute:: Warning
+   .. attribute:: Critical
+   .. attribute:: Unknown
+
+   .. automethod:: worst
+
+:class:`~nagiosplugin.State` replaces the state objects in
+:mod:`nagiosplugin.state`. Both exist side by side for now, and compare equal
+to their counterparts, but the library only creates and returns
+:class:`~nagiosplugin.State` members after a plugin has opted in. A plugin
+that opts in should use :class:`~nagiosplugin.State` exclusively::
+
+   import nagiosplugin
+   from nagiosplugin import State
+
+   nagiosplugin.use_state_enum()
+   ...
+   if check.state is State.Warning:
+       ...
+
+.. autofunction:: nagiosplugin.use_state_enum
+
 nagiosplugin.state
 ------------------
+
+.. deprecated:: 1.5.0
+   Use :class:`nagiosplugin.State` instead. The state objects in this module,
+   including their :mod:`nagiosplugin` top-level aliases ``Ok``, ``Warn``,
+   ``Critical`` and ``Unknown``, keep working unchanged for now and will be
+   removed in a future release.
 
 .. automodule:: nagiosplugin.state
    :no-members:

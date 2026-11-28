@@ -13,7 +13,7 @@ usable, plugin authors should consider subclassing to provide a specific
 implementation that gets the output to the point.
 """
 
-from .state import Ok
+from ._state import active
 
 
 class Summary:
@@ -76,7 +76,7 @@ class Summary:
         """
         msgs = []
         for result in results:
-            if result.state == Ok:
+            if result.state == active().OK:
                 continue
             msgs.append(f'{result.state}: {result}')
         return msgs

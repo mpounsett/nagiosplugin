@@ -12,13 +12,14 @@ delegate control to it.
 """
 import logging
 
+from ._state import active
 from .context import Context, Contexts
 from .error import CheckError
 from .metric import Metric
 from .resource import Resource
 from .result import Result, Results
 from .runtime import Runtime
-from .state import Ok, ServiceState, Unknown
+from .state import ServiceState
 from .summary import Summary
 
 _log = logging.getLogger(__name__)
@@ -96,7 +97,7 @@ class Check:
                         'object', metric.name, result)
                 self.perfdata.append(str(metric.performance() or ''))
         except CheckError as e:
-            self.results.add(Result(Unknown, str(e), metric))
+            self.results.add(Result(active().Unknown, str(e), metric))
 
     def __call__(self):
         """Actually run the check.
@@ -137,7 +138,7 @@ class Check:
         try:
             return self.results.most_significant_state
         except ValueError:
-            return Unknown
+            return active().Unknown
 
     @property
     def summary_str(self):
@@ -150,7 +151,7 @@ class Check:
         if not self.results:
             return self.summary.empty() or ''
 
-        if self.state == Ok:
+        if self.state == active().OK:
             return self.summary.ok(self.results) or ''
 
         return self.summary.problem(self.results) or ''

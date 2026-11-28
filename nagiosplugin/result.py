@@ -13,6 +13,8 @@ import collections
 import numbers
 import warnings
 
+from ._state import coerce
+
 
 class Result(collections.namedtuple('Result', 'state hint metric')):
     """Evaluation outcome consisting of state and explanation.
@@ -33,7 +35,7 @@ class Result(collections.namedtuple('Result', 'state hint metric')):
             :class:`~nagiosplugin.metric.Metric` from which this result
             was derived
         """
-        return tuple.__new__(cls, (state, hint, metric))
+        return tuple.__new__(cls, (coerce(state), hint, metric))
 
     def __str__(self):
         """Textual result explanation.
