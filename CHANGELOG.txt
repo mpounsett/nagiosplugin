@@ -77,6 +77,9 @@ Development and Testing:
   (#153)
 - build: ``cookie.py`` imports ``UserDict`` and ``TemporaryFile`` from the
   standard library instead of the deprecated ``compat`` module (#154)
+- build: replace deprecated ``license`` dict in ``pyproject.toml`` with an
+  SPDX expression string (#150)
+
 
 1.4.0 (2025-05-19)
 ------------------
