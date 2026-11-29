@@ -106,6 +106,8 @@ python_version = "3.11"
 ignore_missing_imports = true
 
 [[tool.mypy.overrides]]
+# the typing errors in this module are unfixable, and it is planned for
+# deprecation, so ignore typing errors here entirely
 module = "nagiosplugin.state"
 ignore_errors = true
 

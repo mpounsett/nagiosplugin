@@ -80,6 +80,8 @@ Development and Testing:
   standard library instead of the deprecated ``compat`` module (#154)
 - build: replace deprecated ``license`` dict in ``pyproject.toml`` with an
   SPDX expression string (#150)
+- lint: isort is now part of the standard tox and CI checks (#163)
+- lint: mypy is now part of the standard tox and CI checks (#135)
 
 
 1.4.0 (2025-05-19)
