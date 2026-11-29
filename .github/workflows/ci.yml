@@ -67,7 +67,7 @@ jobs:
         run: uv run --locked --no-sync make -C docs html SPHINXOPTS=-W
 
   quality:
-    name: Ruff critical checks
+    name: Lint and type check
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -82,7 +82,10 @@ jobs:
           version: "0.13.9"
           enable-cache: true
       - name: Install lint dependencies
-        run: uv sync --locked --no-default-groups --group lint
+        # mypy also type-checks tests/, so it needs the test dependencies too
+        run: uv sync --locked --no-default-groups --group lint --group test
+      - name: Type check
+        run: uv run --locked --no-sync mypy nagiosplugin tests
       - name: Reject critical Python errors
         run: >-
           uv run --locked --no-sync ruff check

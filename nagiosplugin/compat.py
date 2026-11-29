@@ -19,14 +19,14 @@ try:
     # pylint: disable-next=unused-import
     from collections import UserDict
 except ImportError:
-    from UserDict import UserDict  # noqa: F401
+    from UserDict import UserDict  # type: ignore[no-redef]
 
 # StringIO
 try:
     # pylint: disable-next=unused-import
     from io import StringIO
 except ImportError:
-    from StringIO import StringIO  # noqa: F401
+    from StringIO import StringIO  # type: ignore[no-redef]
 
 
 # This reproduces the py27 signature for this function, so we'll ignore the
