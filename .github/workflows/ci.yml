@@ -86,6 +86,8 @@ jobs:
         run: uv sync --locked --no-default-groups --group lint --group test
       - name: Type check
         run: uv run --locked --no-sync mypy nagiosplugin tests
+      - name: Check import ordering
+        run: uv run --locked --no-sync isort --check-only --diff nagiosplugin tests
       - name: Reject critical Python errors
         run: >-
           uv run --locked --no-sync ruff check

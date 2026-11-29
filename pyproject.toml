@@ -67,6 +67,7 @@ dev = [
 # this group via tox-uv's uv-venv-lock-runner and CI installs the same group,
 # so neither can drift.
 lint = [
+    "isort",
     "mypy",
     "ruff",
 ]
@@ -110,7 +111,7 @@ ignore_errors = true
 
 [tool.tox]
 envlist = [
-    "clean", "bandit", "pip-audit", "ruff", "mypy",
+    "clean", "bandit", "pip-audit", "ruff", "mypy", "isort",
     "py311", "py312", "py313", "py314", "py315",
     "stats"
 ]
@@ -137,6 +138,12 @@ commands = [
      "-r", "nagiosplugin", "-q"]
 ]
 dependency_groups = ["security"]
+ignore_errors = true
+
+[tool.tox.env.isort]
+description = "check import ordering"
+commands = [["isort", "--check-only", "--diff", "nagiosplugin", "tests"]]
+dependency_groups = ["lint"]
 ignore_errors = true
 
 [tool.tox.env.ruff]
