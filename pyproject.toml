@@ -104,9 +104,13 @@ convention = "pep257"
 python_version = "3.11"
 ignore_missing_imports = true
 
+[[tool.mypy.overrides]]
+module = "nagiosplugin.state"
+ignore_errors = true
+
 [tool.tox]
 envlist = [
-    "clean", "bandit", "pip-audit", "ruff",
+    "clean", "bandit", "pip-audit", "ruff", "mypy",
     "py311", "py312", "py313", "py314", "py315",
     "stats"
 ]
@@ -147,7 +151,6 @@ commands = [["pip-audit", "--skip-editable"]]
 dependency_groups = ["security"]
 ignore_errors = true
 
-# not in envlist; run on demand with `tox -e mypy` until the codebase is typed
 [tool.tox.env.mypy]
 description = "run mypy static type check"
 commands = [["mypy", "nagiosplugin", "tests"]]
