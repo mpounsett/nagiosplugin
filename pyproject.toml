@@ -92,7 +92,7 @@ respect-gitignore = true
 [tool.ruff.lint]
 # ruff's defaults plus the flake8-like set, pydocstyle (D, replacing the
 # standalone pydocstyle tool) and mccabe complexity (C901)
-extend-select = ["D", "E", "F", "W", "C901"]
+extend-select = ["D", "E", "F", "W", "C901", "ANN"]
 
 [tool.ruff.lint.per-file-ignores]
 # test module/class/method names are self-describing; don't require docstrings
