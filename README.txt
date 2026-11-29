@@ -17,7 +17,7 @@ and default logic commonly found in Nagios checks, including:
 - Timeout handling
 - Persistent "cookies" to retain state information between check runs
 - Resume log file processing at the point where the last run left
-- No dependencies beyond the Python standard library (except for Python 2.6).
+- No dependencies beyond the Python standard library
 
 **nagiosplugin** runs on POSIX and Windows systems. It is compatible with
 Python 3.11 and later.  The project's python version support policy is `posted
