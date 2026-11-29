@@ -82,6 +82,7 @@ Development and Testing:
   SPDX expression string (#150)
 - lint: isort is now part of the standard tox and CI checks (#163)
 - lint: mypy is now part of the standard tox and CI checks (#135)
+- lint: added ANN rulesets to ruff, to identify missing type hints (#134)
 
 
 1.4.0 (2025-05-19)
