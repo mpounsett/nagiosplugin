@@ -1,0 +1,6 @@
+/* sphinx_rtd_theme sets white-space: nowrap on table cells, which makes
+   wide tables overflow the page instead of wrapping. */
+.wy-table-responsive table td,
+.wy-table-responsive table th {
+    white-space: normal;
+}
