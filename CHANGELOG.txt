@@ -32,13 +32,13 @@ behaviour before upgrading.
 - change: drop support for Python 2.7, 3.7, 3.8, 3.9, and 3.10 (#66, #105, #127)
 - change: add support for Python 3.14, and 3.15 (#127)
 - docs: add a deprecation policy and a table of deprecated interfaces to the
-  API docs
+  API docs (#171)
 - change: ``nagiosplugin.compat`` is marked as Deprecated, and will be removed
   no earlier than 12 months after the 1.5.0 release, and no earlier than 1.6.0
   (#142)
 - docs: ``ScalarResult`` was deprecated in the 1.2.2 release but never
   scheduled for removal.  It will be removed no earlier than 12 months after
-  the 1.5.0 release, and no earlier than 1.6.0. (#170)
+  the 1.5.0 release, and no earlier than 1.6.0 (#170)
 - change: an empty range specification (``Range('')``, ``Range(None)``, or
   an omitted ``ScalarContext`` threshold) is now equivalent to
   ``Range('~:')``. Previously this was equivalent to ``Range('0:')``, which
