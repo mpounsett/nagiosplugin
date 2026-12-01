@@ -36,9 +36,10 @@ behaviour before upgrading.
 - change: ``nagiosplugin.compat`` is marked as Deprecated, and will be removed
   no earlier than 12 months after the 1.5.0 release, and no earlier than 1.6.0
   (#142)
-- docs: ``ScalarResult`` was deprecated in the 1.2.2 release but never
+- change: ``ScalarResult`` was deprecated in the 1.2.2 release but never
   scheduled for removal.  It will be removed no earlier than 12 months after
-  the 1.5.0 release, and no earlier than 1.6.0 (#170)
+  the 1.5.0 release, and no earlier than 1.6.0.  The deprecation warning in
+  the class was updated. (#170)
 - change: an empty range specification (``Range('')``, ``Range(None)``, or
   an omitted ``ScalarContext`` threshold) is now equivalent to
   ``Range('~:')``. Previously this was equivalent to ``Range('0:')``, which

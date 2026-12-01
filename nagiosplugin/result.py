@@ -81,8 +81,15 @@ class ScalarResult(Result):  # pragma: no cover
     """
 
     def __new__(cls, state, hint, metric):
-        warnings.warn('ScalarResult is deprecated, use Result instead!',
-                      DeprecationWarning)
+        warnings.warn(
+            'nagiosplugin.result.ScalarResult is deprecated since version '
+            '1.2.2 and will be removed no earlier than 12 months after the '
+            '1.5.0 release, and no earlier than version 1.6.0.  See '
+            '<https://github.com/mpounsett/nagiosplugin/issues/170> for '
+            'details.',
+            DeprecationWarning,
+            stacklevel=2,
+        )
         return tuple.__new__(cls, (state, hint, metric))
 
 
