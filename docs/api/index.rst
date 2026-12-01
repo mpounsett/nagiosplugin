@@ -13,6 +13,7 @@ introduction on how to use them for typical plugins.
    core
    intermediate
    auxiliary
+   deprecations
 
 
 .. Style

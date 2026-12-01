@@ -8,8 +8,10 @@ import warnings
 
 warnings.warn(
     "nagiosplugin.compat is deprecated since version 1.5.0 "
-    "and will be removed no earlier than October 2028. "
-    "See <https://github.com/mpounsett/nagiosplugin/issues/142> for details.",
+    "and will be removed no earlier than 12 months after the 1.5.0 "
+    "release, and no earlier than version 1.6.0. "
+    "See <https://nagiosplugin.readthedocs.io/en/latest/api/deprecations.html> "
+    "for details.",
     DeprecationWarning,
     stacklevel=2,
 )
