@@ -134,6 +134,9 @@ html_short_title = 'nagiosplugin v%s' % version
 # so a file named "default.css" will overwrite the builtin "default.css".
 html_static_path = ['_static']
 
+# Extra style sheets, relative to html_static_path.
+html_css_files = ['custom.css']
+
 # If not '', a 'Last updated on:' timestamp is inserted at every page bottom,
 # using the given strftime format.
 # html_last_updated_fmt = '%b %d, %Y'
