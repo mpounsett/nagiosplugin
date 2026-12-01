@@ -136,6 +136,44 @@ Install the necessary dependencies and then build the documentation::
 HTML documentation will be built and installed in `docs/_build/html/`.  You
 can read the documentation by opening `docs/_build/html/index.html`.
 
+
+Deprecating and Removing Interfaces
+-----------------------------------
+
+Deprecations commit the project to removal of interfaces, which are
+API-breaking changes and need to be made with care.  Contributors should not
+submit a PR that deprecates an interface until a maintainer has approved the
+deprecation in its tracking issue.
+
+Interfaces are removed according to the deprecation policy in the API docs.
+
+Before deprecating an interface:
+
+* open a tracking issue with a ``deprecation`` label, stating the rationale
+  for the deprecation, what replaces the interface, and the earliest removal
+  allowed by the policy;
+* if the deprecation is approved, a maintainer will attach two Task
+  sub-issues, one for the deprecation and one for removal.
+
+A deprecation PR must:
+
+* add a ``DeprecationWarning`` on use, with ``stacklevel=2``, naming the
+  release that deprecated it, the earliest removal, and pointing to the
+  deprecations table in the documentation;
+* mark the interface as deprecated in its docstring;
+* add a row to the table in ``docs/api/deprecations.rst``;
+* add an entry to ``CHANGELOG.txt`` of type ``change``;
+* close the deprecation Task.
+
+To remove a deprecated interface, a PR must:
+
+* confirm both conditions of the policy are met;
+* remove the interface, its tests and its documentation;
+* move its row from the deprecations table to a removed interfaces table;
+* add a ``removed`` entry to ``CHANGELOG.txt`` and close the removal Task and
+  the tracking issue.
+
+
 Releasing
 ---------
 
@@ -173,6 +211,12 @@ release date in the `CHANGELOG.txt` file::
 
    sed -i '' -e 's/\(__VERSION__ =\).*/\1 "0.1.2"/' nagiosplugin/version.py
    sed -i '' -e 's/0.1.2 (unreleased)/0.1.2 (2019-11-07)/' CHANGELOG.txt
+
+If the release deprecates or removes any interfaces, find and substitute any
+relative dates (e.g. "12 months after the release of x.y.z") with absolute
+dates based on the date of the release.  Dates are likely to need changing in
+``warnings`` calls in the code, ``deprecations.rst`` in the documentation, the
+``CHANGELOG.txt`` file, and issues that reference the deprecation or removal.
 
 You may need to update the `CHANGELOG.txt` file with additional changes.  You
 can get a list of commits since the last release by generating a reverse log,

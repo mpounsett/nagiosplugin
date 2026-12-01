@@ -85,8 +85,8 @@ class ScalarResult(Result):  # pragma: no cover
             'nagiosplugin.result.ScalarResult is deprecated since version '
             '1.2.2 and will be removed no earlier than 12 months after the '
             '1.5.0 release, and no earlier than version 1.6.0.  See '
-            '<https://github.com/mpounsett/nagiosplugin/issues/170> for '
-            'details.',
+            '<https://nagiosplugin.readthedocs.io/en/latest/api/deprecations.html> '
+            'for details.',
             DeprecationWarning,
             stacklevel=2,
         )

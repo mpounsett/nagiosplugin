@@ -3,7 +3,7 @@
 Deprecations
 ============
 
-Deprecation policy
+Deprecation Policy
 ------------------
 
 An interface that is going to be removed from nagiosplugin is deprecated first.
@@ -23,7 +23,7 @@ schedule. An interface MAY remain available for longer than that.
 Deprecations and removals are also recorded in the :doc:`changelog
 </history>`.
 
-Deprecated interfaces
+Deprecated Interfaces
 ---------------------
 
 .. list-table::
@@ -44,5 +44,21 @@ Deprecated interfaces
      - 12 months after the 1.5.0 release, and 1.6.0
      - Use :class:`~nagiosplugin.result.Result`.
      - `#170 <https://github.com/mpounsett/nagiosplugin/issues/170>`_
+
+Removed Interfaces
+------------------
+
+.. list-table::
+   :header-rows: 1
+
+   * - Interface
+     - Deprecated in
+     - Removed in
+     - Tracking issue
+   * - None yet
+     -
+     -
+     -
+
 
 .. vim: set spell spelllang=en:
