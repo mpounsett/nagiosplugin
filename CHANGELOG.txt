@@ -67,7 +67,7 @@ behaviour before upgrading.
   ``CONTRIBUTING.txt``, and document the changelog format and expectations
   for pull requests (#136)
 - docs: table cells in the HTML documentation now wrap, so wide tables no
-  longer overflow the page
+  longer overflow the page (#173)
 
 Development and Testing:
 
